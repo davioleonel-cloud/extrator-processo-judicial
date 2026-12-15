@@ -216,3 +216,18 @@ def test_tabela_com_larguras_incoerentes_recusada():
     documento = _Documento(carregar_perfil(), None)
     with pytest.raises(ValueError):
         documento.tabela(("A", "B"), [("1", "2")], larguras=(5, 5))
+
+
+FORMULA_ENCERRAMENTO = (
+    "Sendo o que havia a relatar e expor, termino o presente laudo médico pericial. "
+    "No ensejo, renovo os protestos de grande estima e consideração. "
+    "Coloco-me à disposição de Vossa Excelência para demais diligências necessárias."
+)
+
+
+@pytest.mark.parametrize("modelo", ["previdenciario", "curatela", "trabalhista"])
+def test_encerramento_usa_formula_do_perito(pdf_ficticio, modelo):
+    dados = extrair(*ler_pdf(pdf_ficticio))
+    corpo, _ = _texto(gerar_pre_laudo(dados, modelo, carregar_perfil()))
+    assert FORMULA_ENCERRAMENTO in corpo
+    assert "Nada mais havendo" not in corpo
