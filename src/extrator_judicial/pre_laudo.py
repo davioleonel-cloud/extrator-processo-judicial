@@ -543,8 +543,9 @@ def _quesitos(d, dados, modelo):
 def _encerramento(d, perfil):
     d.titulo("11. ENCERRAMENTO")
     d.paragrafo(
-        "Nada mais havendo a relatar, encerro o presente laudo, que segue assinado digitalmente, "
-        "e permaneço à disposição do Juízo para eventuais esclarecimentos.",
+        "Sendo o que havia a relatar e expor, termino o presente laudo médico pericial. "
+        "No ensejo, renovo os protestos de grande estima e consideração. "
+        "Coloco-me à disposição de Vossa Excelência para demais diligências necessárias.",
     )
     d.paragrafo(perfil["cidade"] or cp.CAMPO, ", ", cp.CAMPO, ".", centro=True)
     d.paragrafo("")
